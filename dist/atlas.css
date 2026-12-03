@@ -1,0 +1,456 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #1d2937;
+  --ink: #181d24;
+  --muted: #4c5c6c;
+  --green: #006c49;
+  --line: #dce4e9;
+  --paper: #fff;
+  --map-water: #195462;
+}
+
+[hidden] { display: none !important; }
+button { color: inherit; }
+:where(button, summary, a, [role="button"]):focus-visible {
+  outline: 2px solid #087850;
+  outline-offset: 2px;
+}
+.app {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  --edge: 24px;
+  --drawer-height: 90px;
+  --drawer-peek-height: 90px;
+}
+
+.atlas-header {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  z-index: 20;
+  max-width: calc(100% - 345px);
+}
+.chapter-picker { position: relative; }
+.chapter-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 9px 12px 9px 9px;
+  list-style: none;
+  color: var(--ink);
+  background: #fffffff5;
+  border: 1px solid #e3ebee;
+  border-radius: 999px;
+  box-shadow: 0 5px 20px #243b4926;
+  cursor: pointer;
+}
+.chapter-trigger::-webkit-details-marker { display: none; }
+.chapter-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  color: var(--green);
+  background: #e8f6ed;
+  border: 1px solid #ceeadd;
+  border-radius: 50%;
+}
+.chapter-trigger-label { display: grid; gap: 2px; min-width: 0; }
+.atlas-name { font-size: 11px; color: var(--muted); }
+#chapterName { font-size: 16px; line-height: 1.2; letter-spacing: -.025em; }
+.chapter-chevron {
+  flex: 0 0 22px;
+  text-align: center;
+  align-self: center;
+  font-size: 17px;
+  line-height: 22px;
+  background: #edf1f5;
+  border-radius: 50%;
+}
+.chapter-picker[open] .chapter-chevron { transform: rotate(180deg); }
+.chapter-badge {
+  flex: none;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  background: #e8f6ed;
+  border: 1px solid #ceeadd;
+  border-radius: 999px;
+}
+.chapter-menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  width: min(320px, calc(100vw - 2 * var(--edge)));
+  max-height: min(384px, 65dvh);
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #21313e36;
+}
+.chapter-menu h2 { margin: 0 0 9px; font-size: 13px; }
+.chapter-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.chapter-options button {
+  min-height: 38px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #f2f5f7;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.chapter-options button:hover { border-color: #9dbbaa; }
+.chapter-options button[data-current] { color: white; background: var(--green); }
+
+.app .map-card, .map-card .map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--map-water);
+}
+.map-card .map #atlas-map {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#atlas-map :is(.zone, #lateTribalRegions, #mapFog, #frontierOverlay) {
+  clip-path: url(#territoryLandClip);
+}
+#geographicLandmarks { pointer-events: none; }
+#geographicLandmarks .atlas-water-name { fill: #204962; stroke: #deedf3; }
+#geographicLandmarks .atlas-land-name { fill: #354733; stroke: #e4e5ca; }
+#frontierOverlay [role="button"] { pointer-events: visiblePainted; cursor: pointer; }
+#frontierOverlay [role="button"]:focus-visible { stroke: #183e30; stroke-width: 4px; }
+
+.app .map-controls {
+  top: var(--edge) !important;
+  right: var(--edge) !important;
+  gap: 6px;
+  max-width: none;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.app .map-controls button {
+  width: 38px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  border: 1px solid #dce4ea !important;
+  border-radius: 999px !important;
+  box-shadow: 0 3px 12px #243b4921 !important;
+  cursor: pointer;
+}
+.app .map-controls :is(#toggleGameMap, #toggleFrontiers) {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 14px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  opacity: 1;
+}
+.app .map-controls :is(#toggleGameMap, #toggleFrontiers)[aria-pressed="true"] {
+  color: white !important;
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+}
+.app .map-controls button:hover { filter: brightness(.93); }
+.map-controls #zoomValue {
+  min-width: 35px;
+  color: #253b4e;
+  font-size: 11px;
+  text-align: right;
+}
+.app :is(.map-help, .map-hint, #passageMapStatus, .legend, .territory-badge, .info-nav) { display: none !important; }
+.app .terrain-caption {
+  display: block !important;
+  left: var(--edge);
+  bottom: calc(var(--drawer-height) + 7px);
+  color: #33485b;
+  font-style: normal;
+  background: #ffffffe6;
+  border-color: #d6e2eb;
+}
+.terrain-caption a { color: inherit; pointer-events: auto; text-underline-offset: 2px; }
+.app .place-tooltip {
+  bottom: calc(var(--drawer-height) + 10px);
+  right: var(--edge);
+  left: auto;
+  width: min(320px, calc(100% - 2 * var(--edge)));
+  max-width: none;
+  border-color: var(--line);
+  user-select: text;
+}
+
+.reading-drawer {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1110px, calc(100% - 2 * var(--edge)));
+  background: #fffffff7;
+  border: 1px solid #e2e9ef;
+  border-bottom: 0;
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -8px 32px #263e5126;
+}
+.drawer-peek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 19px max(15px, env(safe-area-inset-bottom));
+}
+.drawer-summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+}
+.passage-dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: #0a8c62; }
+.summary-copy { min-width: 0; }
+.summary-copy strong, .summary-copy p { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.summary-copy #mapMiniStep { font-size: 13px; font-weight: 750; color: var(--ink); }
+.summary-copy p { margin: 3px 0 0; font-size: 12px; line-height: 1.25; color: var(--muted); }
+.drawer-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+.drawer-actions button { min-height: 42px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.passage-arrow {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 27px;
+  line-height: 1;
+}
+.passage-arrow span { margin-top: -3px; }
+.passage-arrow:disabled { opacity: .4; cursor: default; }
+.details-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: 13px;
+}
+.details-button:hover { background: #303d49; }
+.drawer-content { border-top: 1px solid var(--line); }
+.app .mobile-views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px !important;
+  padding: 8px 16px !important;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+}
+.app .mobile-views button {
+  flex: 0 0 auto !important;
+  min-width: auto !important;
+  min-height: 36px;
+  padding: 5px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  background: #f2f5f7 !important;
+  font-size: 12px !important;
+}
+.app .mobile-views button.on { background: var(--green) !important; color: #fff !important; }
+#readingPanels {
+  display: grid;
+  height: clamp(104px, 29dvh, 310px);
+  min-width: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#readingPanels > .card {
+  grid-area: 1 / 1;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+}
+.app #readingPanels > .card { display: none !important; }
+.app[data-mobile-view="passagens"] #readingPanels .verses,
+.app[data-mobile-view="reis"] #readingPanels .mobile-kings,
+.app:is([data-mobile-view="leitura"], [data-mobile-view="comentarios"], [data-mobile-view="ligacoes"], [data-mobile-view="contexto"]) #readingPanels .info {
+  display: flex !important;
+  flex-direction: column;
+}
+.verses-title { padding: 10px 19px 8px; border-color: var(--line); }
+.verses-title h2 { margin: 0 0 4px; font-size: 17px; }
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-content: start;
+  padding: 8px 16px 12px;
+}
+.step { background: #f8fafb !important; border-color: var(--line) !important; font-size: 13px; }
+.step small { color: #40546a; }
+.step.on, .king-mobile-list .king-row.selected { background: var(--green) !important; }
+.app .info { padding: 14px 19px; }
+.app #readingPanels :is(.info-primary, .info-notes, .bible-arc) { display: none !important; padding: 0; border: 0; }
+.app[data-mobile-view="leitura"] #readingPanels .info-primary,
+.app[data-mobile-view="ligacoes"] #readingPanels .bible-arc,
+.app[data-mobile-view="contexto"] #readingPanels .info-primary {
+  display: block !important;
+  overflow: auto !important;
+}
+.app[data-mobile-view="comentarios"] #readingPanels .info-notes { display: flex !important; flex: 1; }
+.app[data-mobile-view="leitura"] #studyPanel { display: none !important; }
+.app[data-mobile-view="contexto"] .explanation-content { display: none !important; }
+.app[data-mobile-view="contexto"] #studyPanel { max-height: none; overflow: visible; }
+.study-panel { background: transparent; border: 0; padding: 0; }
+.info .text, .com-body p, .study-section p, .bible-arc { font-size: 14px; line-height: 1.55; }
+.info h2 { margin-top: 4px; font-size: 21px; }
+.study-section > strong, .com-head strong, .bible-arc strong { font-size: 14px; }
+.com-tabs button, .place-chips button { min-height: 34px; }
+.com-body p { min-height: 0; }
+.bible-chapter-link, .com-body a { color: var(--green); font-size: 12px; }
+.place-chips { max-height: none; }
+.king-selection { margin: 0; padding: 0 13px; font-size: 12px; color: #3f594b; }
+.king-selection:empty { display: none; }
+
+@media (max-width: 780px) {
+  .app { --edge: 12px; }
+  .atlas-header { max-width: calc(100% - 2 * var(--edge)); }
+  .chapter-trigger { padding: 6px 9px 6px 6px; gap: 7px; }
+  .chapter-icon { width: 33px; height: 33px; padding: 7px; }
+  #chapterName { font-size: 13px; }
+  .app .map-controls { top: calc(var(--edge) + 54px) !important; gap: 4px; }
+  .app .map-controls button { width: 36px; height: 36px; }
+  .app .map-controls :is(#toggleGameMap, #toggleFrontiers) { padding: 0 10px !important; }
+  .app .map-controls #zoomValue { display: none !important; }
+  .app .terrain-caption { font-size: 9px; }
+  .reading-drawer { width: 100%; border-radius: 21px 21px 0 0; }
+  .drawer-peek { flex-wrap: wrap; gap: 7px; padding: 9px 11px max(9px, env(safe-area-inset-bottom)); }
+  .drawer-summary { flex-basis: 100%; padding: 7px 10px; }
+  .drawer-actions { margin-left: auto; }
+  .drawer-actions button { min-height: 38px; }
+  .passage-arrow { min-width: 38px; }
+  .app .mobile-views { padding: 6px 8px !important; }
+  .app .mobile-views button { min-height: 35px; padding: 5px 8px !important; }
+  #readingPanels { height: clamp(104px, 24dvh, 240px); }
+  .app .info { padding: 11px 13px; }
+}
+@media (max-width: 365px) {
+  .chapter-badge { max-width: 85px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+}
+@media (max-height: 450px) {
+  .app .terrain-caption { display: none !important; }
+  #readingPanels { height: 25dvh; }
+}
+.king-mobile-list .king-row.selected :is(.king-num, small, .king-no-spot) {
+  color: #fff;
+  opacity: 1;
+}
+@media (max-width: 780px) {
+  .summary-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}
+
+.book-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.book-options button {
+  padding: 8px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.book-options button:hover { border-color: var(--green); }
+.book-options button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+.app[data-book="juizes"] .map :is(.pin, .king-marker) { display: none; }
+
+/* Progressive vector detail stays crisp above the preserved painted relief. */
+:root {
+  --town-shadow: #57432966;
+  --town-line: #785430;
+  --town-front: #e1bd7a;
+  --town-side: #926337;
+  --town-roof: #ead396;
+  --town-door: #604b33;
+  --town-lane: #dbbc83;
+  --detail-space: 8px;
+  --detail-radius: 8px;
+  --detail-font: 11px;
+}
+.settlement { pointer-events: none; }
+#atlas-map[data-detail-level="0"] .town-fine { display: none; }
+.drawn-town > circle { opacity: 0; pointer-events: all; }
+.drawn-town:is(.verse-highlight, :focus-visible) .house-roof { stroke: var(--ink); stroke-width: .42; }
+.drawn-town:hover .house-roof { stroke: var(--paper); stroke-width: .42; }
+.town-uncertain .town-lane { stroke-dasharray: 1 1; }
+#classicTerrain { filter: saturate(.82) contrast(.94) brightness(1.08); }
+.town-shadow { fill: var(--town-shadow); }
+.house-front { fill: var(--town-front); stroke: var(--town-line); stroke-width: .15; }
+.house-side { fill: var(--town-side); }
+.house-roof { fill: var(--town-roof); stroke: var(--town-line); stroke-width: .12; }
+.house-door { fill: var(--town-door); }
+.town-lane { fill: none; stroke: var(--town-lane); stroke-width: .55; stroke-linecap: round; opacity: .65; }
+.detail-legend {
+  position: absolute;
+  left: var(--edge);
+  bottom: calc(var(--drawer-peek-height) + 48px);
+  z-index: 4;
+  max-width: calc(100% - 48px);
+  padding: var(--detail-space);
+  border-radius: var(--detail-radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--detail-font);
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+.detail-legend:hover { text-decoration: underline; }
+.detail-legend:active { background: var(--line); }
+.place-tooltip a { color: var(--green); display: block; margin-top: var(--detail-space); }
+
+
+.bible-verse { overflow-wrap: anywhere; }
+.unmapped-place { color: var(--ink); padding: var(--detail-space); }
+#verseSource { display: block; margin-block-end: var(--detail-space); }
+#verseSource[hidden] { display: none; }

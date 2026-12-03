@@ -1,0 +1,340 @@
+
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#192432;background:#f4f6f8}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}button{font:inherit}button:focus-visible{outline:3px solid #276e8b;outline-offset:2px}
+.app{height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr) 210px;gap:10px;padding:10px;max-width:1700px;margin:0 auto}
+.card{min-width:0;min-height:0;background:#fff;border:1px solid #e3e8ed;border-radius:16px;overflow:hidden}
+.map-card{grid-column:1;grid-row:1;display:flex;flex-direction:column}.map-header{padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eff1f3}.chapter-btn{border:1px solid #dbe2e8;background:#fff;color:#253241;border-radius:10px;padding:7px 11px;cursor:pointer;font-size:13px;font-weight:700}.chapter-btn.on{background:#192a3a;color:white;border-color:#192a3a}.sub{font-size:11px;color:#687584;line-height:1.4}.map{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#edf2ee;padding:4px 9px}.map svg{display:block;max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:720/690}
+.zone{stroke:white;stroke-width:2;opacity:.17;transition:opacity .18s}.zone.active{opacity:.90;stroke:#273444;stroke-width:2.5}.pin{opacity:.32;cursor:pointer}.pin.active{opacity:1}.pin circle{fill:#1e293b;stroke:#fff;stroke-width:2}.pin text,.lbl{fill:#293b43;font-size:15px;font-weight:700;paint-order:stroke;stroke:#f4f5ea;stroke-width:4}.water{fill:#95cbd9}.water-label{fill:#3b6e85;font:italic 16px Georgia,serif}.country{fill:#e1e4d0}.muted-line{stroke:#688a95;stroke-width:3;fill:none}.geo-label{fill:#475b65;font-size:12px;font-weight:600;paint-order:stroke;stroke:#f4f5ea;stroke-width:3px;pointer-events:none}.geo-small{fill:#627682;font-size:11px;font-style:italic;paint-order:stroke;stroke:#f4f5ea;stroke-width:3px;pointer-events:none}.legend{display:flex;gap:11px;flex-wrap:wrap;padding:8px 13px;border-top:1px solid #edf0f2;color:#5b6570;font-size:11px;line-height:1.2}.legend i{width:9px;height:9px;display:inline-block;border-radius:3px;margin-right:4px}
+.verses{grid-column:2;grid-row:1;display:flex;flex-direction:column}.verses-title{padding:13px 15px 10px;border-bottom:1px solid #e7edf1;flex:none}.verses-title strong{font-size:14px}.verses-title p{margin:3px 0 0;font-size:11px;color:#718096}.timeline{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px 9px;scrollbar-width:thin;display:flex;flex-direction:column;gap:5px}.step{flex:none;width:100%;border:1px solid #e2e8ee;background:#fff;color:#344155;cursor:pointer;text-align:left;border-radius:10px;padding:10px 11px;font-size:12px;line-height:1.35}.step small{display:block;font-size:11px;color:#748293;font-weight:700;margin-bottom:3px}.step.on{background:#172c3b;color:#fff;border-color:#172c3b}.step.on small{color:#bcd0da}
+.info{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:13px 17px}.info-primary{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin}.kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:#08776f}.info h2{font-size:19px;letter-spacing:-.5px;line-height:1.15;margin:5px 0 7px}.text{font-size:12px;line-height:1.5;color:#435268;margin:0}.info-notes{min-width:0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}.callout{font-size:12px;line-height:1.4;color:#455166}.callout strong{display:block;font-size:11px;color:#233041;margin-bottom:2px}.info-nav{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:7px;min-width:115px}.nav{display:flex;gap:7px;flex-direction:column}.nav button{border:1px solid #dbe3e9;border-radius:10px;background:#fff;padding:10px;cursor:pointer;font-size:12px;font-weight:700}.nav button:disabled{opacity:.4;cursor:default}.nav button.primary{background:#192d3e;color:#fff}.foot{grid-column:1/-1;grid-row:2;color:#7b8794;font-size:10px;line-height:1.4;border-top:1px solid #edf0f2;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot a{color:#236584}
+@media(max-width:850px){.app{grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:minmax(0,1fr) 230px}.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px;gap:8px}.info-nav{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:flex-end}.nav{flex-direction:row}.info .foot{display:none}.info{grid-template-rows:minmax(0,1fr) auto}.info h2{font-size:16px}.map-header{padding:7px}}
+@media(max-width:550px){.app{padding:6px;gap:6px;grid-template-columns:minmax(0,1fr) 132px;grid-template-rows:minmax(0,56fr) minmax(0,44fr)}.verses-title{padding:8px}.verses-title strong{font-size:12px}.verses-title p{display:none}.timeline{padding:5px;gap:4px}.step{padding:8px 7px;font-size:11px}.step small{font-size:10px}.chapter-btn{font-size:11px;padding:6px 8px}.map-header .sub{font-size:9px}.legend{padding:5px 7px;font-size:9px;gap:5px}.map{padding:2px}.info{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:9px}.info-primary{grid-row:1}.info-notes{display:none}.info-nav{grid-row:2;grid-column:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between}.nav{flex-direction:row}.nav button{padding:7px}.info h2{font-size:16px;margin:3px 0}.text{font-size:11px}.kicker{font-size:10px}}
+
+
+/* Mapa: zoom + nomes geográficos escalonados */
+.map{position:relative;overflow:hidden;touch-action:none;padding:0;cursor:grab;user-select:none}
+.map:active{cursor:grabbing}
+.map svg{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;touch-action:none}
+.map-controls{position:absolute;z-index:4;top:12px;right:12px;display:flex;align-items:center;gap:4px;padding:5px;background:rgba(255,255,255,.95);border:1px solid #d9e0e4;border-radius:13px;box-shadow:0 3px 18px #14202b22;touch-action:manipulation}
+.map-controls button{width:33px;height:36px;border:0;border-radius:8px;background:#f3f6f8;color:#1f3445;font-size:22px;font-weight:600;cursor:pointer}
+.map-controls button:hover{background:#e5edf2}
+.map-controls span{min-width:42px;text-align:center;font-size:12px;font-weight:750;color:#43546b}
+.map-help{position:absolute;left:10px;top:11px;z-index:3;max-width:55%;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.84);color:#435266;font-size:11px;line-height:1.4;pointer-events:none}
+.map-hint{position:absolute;bottom:8px;left:10px;z-index:3;font-size:10px;background:#ffffffcc;border-radius:6px;padding:4px 7px;color:#627182;pointer-events:none}
+.place-marker{cursor:pointer}
+.place-marker:focus{outline:none}
+.place-marker:focus .place-dot{stroke:#e49c45;stroke-width:4px}
+.place-dot{fill:#253342;stroke:#fff;stroke-width:1.8}
+.place-text{fill:#192e40;font-size:12px;font-weight:650;paint-order:stroke;stroke:#f8f8ee;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.place-marker.lvl2,.place-marker.lvl3{display:none}
+.place-marker.is-active .place-dot{fill:#b14d36}
+.place-marker.is-active .place-text{font-weight:800;fill:#9b3a2b}
+.place-tooltip{position:absolute;right:12px;bottom:30px;z-index:5;max-width:270px;background:#fff;padding:12px 13px;border-radius:12px;box-shadow:0 4px 22px #17202b33;font-size:12px;line-height:1.5;color:#334155}
+.place-tooltip[hidden]{display:none}
+.place-tooltip strong{font-size:14px;color:#15293a}
+.place-tooltip small{display:block;color:#728096;font-size:11px;margin-top:2px}
+.place-tooltip button{float:right;border:0;background:#eef2f5;border-radius:7px;padding:0 6px;cursor:pointer;font-size:18px}
+@media(max-width:550px){.map-help{font-size:9px;max-width:46%;top:7px;left:7px}.map-controls{right:7px;top:7px;padding:3px;gap:2px}.map-controls button{width:27px;height:29px;font-size:17px}.map-controls span{min-width:32px;font-size:10px}.map-hint{font-size:8px;bottom:5px}.place-tooltip{max-width:210px;left:8px;right:auto;font-size:11px}.map-header .sub{display:none}}
+
+
+.king-toggle{border:1px solid #b7c5d2;border-radius:10px;padding:8px 11px;background:#f7f9fb;color:#233b50;font-size:12px;font-weight:700;cursor:pointer}
+.king-toggle[aria-expanded=true]{background:#293f51;color:white}
+.king-panel{position:absolute;z-index:8;right:11px;top:61px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 75px);display:flex;flex-direction:column;background:#fff;border:1px solid #dae3e9;border-radius:14px;box-shadow:0 14px 32px #0002;color:#243646;overflow:hidden;touch-action:pan-y}
+.king-panel[hidden]{display:none}.king-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid #e5ebef}.king-head strong{font-size:13px}.king-head button{border:0;background:#f2f5f6;border-radius:7px;width:27px;height:27px;font-size:20px;cursor:pointer}
+.king-intro,.king-caveat{padding:9px 13px;color:#61717c;font-size:11px;line-height:1.45;margin:0}.king-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 9px}.king-group{color:#4d6475;text-transform:uppercase;letter-spacing:.06em;font-size:10px;margin:11px 4px 7px;font-weight:750}
+.king-row{display:flex;align-items:center;gap:9px;width:100%;background:white;text-align:left;border:0;border-bottom:1px solid #edf0f3;padding:8px 6px;cursor:pointer;border-radius:6px;color:#182b3a}
+.king-row:hover,.king-row.selected{background:#eef4f8}.king-num{color:#8e9aa7;font-size:11px;width:23px;flex:none}.king-row b{font-size:12px;font-weight:700;flex:1}.king-row small{font-size:10px;color:#697984}.king-no-spot{font-size:10px;color:#9a6a4c}.king-marker{display:none;cursor:pointer}.king-dot{fill:#8b4535;stroke:white;stroke-width:1.8}.king-label{font-size:12px;font-weight:700;fill:#6f3225;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}.king-marker.king-selected .king-dot{fill:#cf7a18;stroke:#3b2510;stroke-width:2}.king-marker.king-selected .king-label{fill:#a15c0d;font-weight:850}
+@media(max-width:650px){.king-toggle{font-size:11px;padding:7px 8px}.king-panel{max-height:calc(100% - 65px);top:51px}}
+
+
+.verse-places{margin:12px 0 0;padding-top:12px;border-top:1px solid #dfe5e8}
+.verse-places-heading{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px;font-weight:800;color:#223849;margin-bottom:9px}
+.verse-places-heading span{font-size:10px;font-weight:500;color:#667580}
+.place-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:86px;overflow:auto;align-content:flex-start}
+.place-chips button{cursor:pointer;border-radius:8px;border:1px solid #d5dde3;padding:6px 8px;background:#fff;color:#294259;font-size:11px;font-weight:650}
+.place-chips button:hover,.place-chips button:focus{border-color:#8ab1cb;background:#eff6fa}
+.place-chips button.active{background:#dcebf2;border-color:#6b9ab3}
+.geo-context{font-size:11px;line-height:1.45;color:#536375;margin-top:7px}
+.place-marker.verse-highlight .place-dot{fill:#b95233;stroke:#fff;stroke-width:2.5}
+.place-marker.verse-highlight .place-text{font-weight:800;fill:#793822}
+#kinnerethLimit.lit{opacity:1;stroke-width:4}
+@media(max-width:800px){.verse-places{margin-top:8px;padding-top:8px}.place-chips{max-height:70px}}
+
+
+/* O mapa reage à passagem selecionada */
+.place-marker.verse-highlight {display:block!important;pointer-events:auto}
+.place-marker.verse-highlight .place-dot{fill:#bf5d29;stroke:white;stroke-width:2.4}
+.place-marker.verse-highlight .place-text{font-weight:800;fill:#62351d}
+.king-marker.passage-king{display:block!important;pointer-events:auto}
+.king-marker.passage-king .king-dot{fill:#764d9e;stroke:#fff;stroke-width:2.5}
+.king-marker.passage-king .king-label{display:block!important;fill:#593782;font-weight:850}
+.zone.active{opacity:.52!important}
+#passageMapStatus{position:absolute;z-index:5;left:10px;bottom:31px;background:rgba(255,255,255,.95);border:1px solid #d6dde2;border-radius:9px;padding:7px 10px;font-size:11px;color:#334155;max-width:min(360px,78%);pointer-events:none;line-height:1.35}
+#passageMapStatus strong{color:#6c3b86}
+@media(max-width:650px){#passageMapStatus{font-size:10px;max-width:64%;padding:5px 7px;bottom:29px}}
+
+
+/* Edição atlas topográfico: relevo suave, geografia com peso visual, sem falso 3D */
+:root{color:#1c2e28;background:#e8edeb}
+body{background:#dfe7e3}
+.card{background:#fcfdfa;border:1px solid #cbd5cf;border-radius:11px}
+.app{gap:8px;padding:8px;grid-template-rows:minmax(0,1fr) 256px}
+.map-card{border:1px solid #aebfb7}
+.map{background:#cad7ca}
+.map-header{background:#f7f9f5;border-bottom-color:#cbd8d0}
+.chapter-btn.on,.step.on,.nav button.primary{background:#28483c;border-color:#28483c;color:#fff}
+.step{border-color:#d5e0d8}.step.on small{color:#cee5d5}
+.zone{stroke:#496b58;stroke-width:1.4;opacity:.11;stroke-dasharray:5 4}
+.zone.active{opacity:.37;stroke:#27543d;stroke-width:2;stroke-dasharray:5 3}
+.zone[data-id=hebron].active{opacity:.6}
+.place-text,.king-label{font-family:Inter,system-ui,sans-serif;fill:#1d352d;font-weight:680;stroke:#e7eadb;stroke-width:3}
+.place-dot{fill:#325444;stroke:#eef4e9}
+.water-label{fill:#2d6472;stroke:#ddedf0;stroke-width:2;paint-order:stroke}
+.verses-title,.info{background:#fbfcfa}
+.info{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(150px,.85fr) auto;gap:12px}
+.info-primary{grid-column:1}.info-notes{grid-column:2}.bible-arc{grid-column:3;grid-row:1;min-width:0;min-height:0;overflow-y:auto;border-left:1px solid #dce5de;padding-left:12px;font-size:12px;line-height:1.46;color:#334d3e}
+.bible-arc strong{display:block;font-size:12px;color:#1c4833;margin-bottom:4px}
+.bible-arc .refs{margin-top:6px;font-size:11px;color:#677d6f}
+.bible-arc .kind{display:inline-block;background:#e4ede6;color:#466758;border-radius:5px;padding:2px 6px;margin-bottom:5px;font-size:10px;font-weight:700}
+.info-nav{grid-column:4;grid-row:1}.foot{grid-column:1/-1}
+.map-hint{background:#f6fbf2eb;color:#496558}
+.terrain-caption{position:absolute;z-index:3;left:11px;bottom:37px;background:#f3f8f1d9;border:1px solid #a9b9ab;border-radius:7px;padding:5px 8px;font-size:10px;color:#365044;pointer-events:none}
+@media(max-width:1080px){.info{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.info-nav{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row}.bible-arc{grid-column:3;grid-row:1}.foot{display:none}}
+@media(max-width:680px){.app{grid-template-rows:minmax(0,52fr) minmax(0,48fr)}.info{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}.info-primary{grid-column:1;grid-row:1}.bible-arc{grid-column:2;grid-row:1;font-size:11px;padding-left:8px}.info-notes{display:none}.info-nav{grid-column:1/-1;grid-row:2}.terrain-caption{display:none}}
+
+
+/* Atlas editorial inspirado no mapa de referência: limites, grão cartográfico e símbolos discretos. */
+.country{fill:#e3e7cf}.water{fill:#91bdc8}
+.zone{opacity:.16;stroke:#68736a;stroke-width:2;stroke-dasharray:none}.zone.active{opacity:.38;stroke:#3b5449;stroke-width:2.8}
+#reliefLayer{opacity:.46}.map{background:#e2e9dc}
+#terrainSurface{mix-blend-mode:multiply}.atlas-region-name{font-family:Georgia,'Times New Roman',serif;font-weight:600;fill:#27342a;paint-order:stroke;stroke:#e5e9d6;stroke-width:3px}
+.atlas-water-name{font:italic 13px Georgia,serif;fill:#35687d;paint-order:stroke;stroke:#d8e8df;stroke-width:3px}
+.atlas-land-name{font:italic 11px Georgia,serif;fill:#526855;paint-order:stroke;stroke:#e7eadb;stroke-width:3px}
+.place-dot{fill:#416b50;stroke:#f7faf0;stroke-width:1.5}
+.place-marker.lvl1 .place-dot{fill:#315945}
+.place-marker.is-active .place-dot{fill:#b36c35}
+.king-dot{fill:#7b4c81}
+.place-text,.king-label{font-size:11px;font-weight:620;stroke:#e6eadd;stroke-width:3px}
+.place-tooltip{border:1px solid #adbeaa}
+.terrain-caption{font-style:italic}
+.map-controls{border-color:#bdcbbd}
+
+
+/* Leituras dos comentários sem modificar o mapa */
+.info-notes{display:flex!important;flex-direction:column;gap:8px;overflow:hidden;border-left:1px solid #dee6de;padding-left:10px}
+.com-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;justify-content:space-between}
+.com-head strong{font-size:12px;color:#244737}.com-head small{font-size:10px;color:#78867c}
+.com-tabs{display:flex;gap:4px;flex-wrap:wrap;flex:none}
+.com-tabs button{border:1px solid #d8e2d9;background:#f5f8f3;color:#36554a;padding:6px 7px;border-radius:7px;font-size:10px;font-weight:650;cursor:pointer;min-height:30px}
+.com-tabs button.on{background:#28483c;color:white;border-color:#28483c}
+.com-tabs button:focus-visible{outline:2px solid #276e8b;outline-offset:1px}
+.com-body{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.com-body p{font-size:12px;line-height:1.48;color:#354d40;margin:2px 0 8px}
+.com-body a{font-size:10px;color:#28617a;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1080px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr)}.info-primary{grid-column:1}.info-notes{grid-column:2}.bible-arc{grid-column:3}.info-nav{grid-column:1/-1;grid-row:2}}
+@media(max-width:680px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.info-primary{grid-column:1}.info-notes{grid-column:2;grid-row:1;padding-left:7px}.bible-arc{display:none}.com-head small{display:none}.com-tabs button{padding:5px;font-size:9px}.com-body p{font-size:11px}.info-nav{grid-column:1/-1;grid-row:2}}
+
+.chapter-extra{font-size:11px;padding:6px 9px}.map-header>div:first-child{display:flex;flex-wrap:wrap;gap:3px}.late-region{transition:opacity .25s;pointer-events:none}.extra-place{display:none}.extension-caption{font-size:11px;color:#536073;padding:5px 12px 9px}.verses .timeline{scroll-behavior:smooth}
+.bible-chapter-link{display:inline-flex;padding:4px 0;font-size:12px;color:#1f5a7a;text-decoration:none;font-weight:700}.bible-chapter-link:hover{text-decoration:underline}
+
+/* As regiões tribais ficam SOBRE a base do mapa, nunca escondidas sob o relevo. */
+#lateTribalRegions{pointer-events:none}
+.late-region.selected-territory{stroke:#805e38;stroke-width:2;stroke-dasharray:6 4;filter:drop-shadow(0 0 1.5px rgba(61,58,35,.38))}
+
+
+#classicTerrain{display:none}#gameTerrain{display:block}.classic-only{display:none}
+#atlas-map .zone{stroke:#fff;stroke-width:1;stroke-opacity:.25;fill-opacity:.16}
+#atlas-map .zone.selected{fill-opacity:.32;stroke:#fff;stroke-width:2;stroke-opacity:.9}
+#atlas-map .late-region.selected-territory{stroke:#fff;stroke-width:2.3;stroke-opacity:.9;stroke-dasharray:5 3}
+#toggleGameMap{font-size:11px!important;width:auto!important;padding:0 9px!important;font-weight:700!important;white-space:nowrap;background:#243c33!important;color:#fff!important}
+#atlas-map .place-marker.verse-highlight .place-dot{fill:#ec913f;stroke:#fff;stroke-width:2.6}
+#atlas-map .place-marker.verse-highlight .place-text{fill:#202a2b;stroke:#fff;stroke-width:3.5}
+.map-controls{flex-wrap:nowrap;max-width:calc(100% - 15px)}
+.map-help{display:none}
+#passageMapStatus{max-width:88%}
+
+
+/* Versão 3: territórios como mapa de exploração, sem alterar os dados bíblicos */
+:root { --game-forest:#264a3e;--game-gold:#f4c875; }
+#atlas-map .zone {stroke:#486353;stroke-width:1.15;stroke-dasharray:4 3;opacity:.08;fill-opacity:.08;transition:opacity .3s,fill-opacity .3s,stroke-width .3s}
+#atlas-map .zone.active {opacity:.85!important;fill-opacity:.49!important;stroke:#fff7df!important;stroke-width:3.2!important;stroke-dasharray:6 3;filter:drop-shadow(0 0 4px rgba(255,241,181,.85))}
+#atlas-map .zone[data-id="hebron"].active{fill-opacity:.65!important}
+#atlas-map .late-region {pointer-events:none;stroke:#4b634f;stroke-width:1.4;fill-opacity:.1}
+#atlas-map .late-region.selected-territory{opacity:.76!important;fill-opacity:.43!important;stroke:#fff4d3!important;stroke-width:3.2!important;stroke-dasharray:7 3;filter:drop-shadow(0 0 3px #fff4c4)}
+#atlas-map .place-marker.verse-highlight .place-dot{fill:#f4be61!important;stroke:#344839!important;stroke-width:2.3!important;filter:drop-shadow(0 0 3px #fff9d9)}
+#atlas-map .place-marker.verse-highlight .place-text{fill:#172d26!important;font-weight:850!important;stroke:#fffaea!important;stroke-width:4px!important}
+#mapFog{pointer-events:none;opacity:.2;transition:opacity .3s}
+.map{isolation:isolate;background:#cdd6c5}
+.territory-badge{position:absolute;left:12px;top:11px;z-index:4;max-width:48%;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(28,48,39,.88);border:1px solid rgba(242,222,170,.45);box-shadow:0 3px 14px #14251833;color:#fff5d7;font-weight:750;font-size:12px;pointer-events:none;line-height:1.25}
+.glow-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#f1bf58;box-shadow:0 0 0 3px #eaba4540}
+.mobile-map-navigation,.mobile-views{display:none}
+.verses .timeline{scrollbar-width:thin}
+@media (max-width:780px){
+ html,body{height:100%;width:100%;overflow:hidden}
+ .app{height:100dvh;max-height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) 46px minmax(0,45fr);padding:5px;gap:5px}
+ .map-card{grid-column:1;grid-row:1;min-height:0;overflow:hidden}
+ .map-header{display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:6px 8px;flex-wrap:nowrap;min-height:42px;max-height:50px;overflow:hidden}
+ .map-header>div:first-child{flex:1;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;white-space:nowrap}
+ .map-header>div:first-child::-webkit-scrollbar{display:none}
+ .map-header .sub{display:none}
+ .chapter-btn,.chapter-extra{flex:none;font-size:10px!important;padding:6px 8px!important;white-space:nowrap}
+ .king-toggle{flex:none;max-width:76px;padding:7px!important;font-size:10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .map{min-height:0;flex:1;padding:0;overflow:hidden;touch-action:none}
+ .map svg{display:block;width:100%;height:100%;object-fit:fill;max-height:none;max-width:none;aspect-ratio:auto}
+ .legend,.extension-caption,.terrain-caption{display:none!important}
+ .map-controls{position:absolute;right:5px;top:6px;max-width:none;padding:3px!important;gap:2px!important;border-radius:11px}
+ .map-controls button{width:29px;height:31px;font-size:15px;padding:2px}
+ .map-controls span{font-size:10px;min-width:33px}
+ #toggleGameMap{font-size:10px!important;padding:0 7px!important}
+ .territory-badge{top:51px;left:7px;max-width:61%;padding:6px 9px;font-size:10px;gap:5px}
+ .map-hint{display:none!important}
+ #passageMapStatus{display:none!important}
+ .map-help{display:none!important}
+ .mobile-map-navigation{display:flex;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;align-items:center;gap:7px;border:1px solid #cbd5c7;border-radius:999px;background:#fffffff0;padding:4px 6px;box-shadow:0 4px 18px #17282126}
+ .mobile-map-navigation button{width:34px;height:31px;border-radius:999px;border:none;background:#244c3c;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+ .mobile-map-navigation button:disabled{opacity:.3}
+ #mapMiniStep{font-size:11px;font-weight:800;color:#294d3e;min-width:62px;text-align:center}
+ .mobile-views{grid-row:2;grid-column:1;display:flex;gap:4px;align-items:stretch;min-width:0;overflow:hidden;padding:2px 3px}
+ .mobile-views button{flex:1;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;border-radius:9px;border:1px solid #d4ded4;background:#eef3ee;color:#2d5545;cursor:pointer;padding:5px 3px}
+ .mobile-views button.on{background:#28473c;border-color:#28473c;color:#fff}
+ .verses,.info{grid-column:1;grid-row:3;min-height:0;min-width:0;overflow:hidden;border-radius:11px}
+ .app[data-mobile-view="passagens"] .verses{display:flex!important}
+ .app[data-mobile-view="passagens"] .info{display:none!important}
+ .app:not([data-mobile-view="passagens"]) .verses{display:none!important}
+ .app:not([data-mobile-view="passagens"]) .info{display:flex!important}
+ .verses-title{padding:9px 12px 6px;flex:none}
+ .verses-title strong{font-size:12px}
+ .verses-title p{display:none}
+ .timeline{flex:1;overflow:auto;min-height:0;padding:5px 8px;gap:5px}
+ .step{padding:9px 11px;min-height:44px;font-size:12px}
+ .step small{font-size:11px}
+ .info{flex-direction:column;display:flex;gap:0;padding:8px 11px;overflow:hidden}
+ .info-primary,.info-notes,.bible-arc{min-height:0;min-width:0;flex:1;overflow-y:auto;overflow-x:hidden;border:0;padding:2px 3px 6px;display:none!important}
+ .app[data-mobile-view="leitura"] .info-primary{display:block!important}
+ .app[data-mobile-view="comentarios"] .info-notes{display:flex!important}
+ .app[data-mobile-view="ligacoes"] .bible-arc{display:block!important}
+ .info h2{font-size:17px;margin:3px 0 7px}
+ .info .text{font-size:12px;line-height:1.5}
+ .kicker{font-size:10px}
+ .info-notes .com-head{font-size:12px}
+ .com-tabs button{font-size:11px;min-height:32px;padding:5px 8px}
+ .com-body p{font-size:12px}
+ .bible-arc{font-size:12px;line-height:1.6}
+ .bible-arc strong{font-size:14px}
+ .info-nav{display:flex;flex:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e0e6e0;padding:6px 2px 0;margin-top:3px;grid-column:auto;grid-row:auto}
+ .nav{display:flex;flex-direction:row;gap:6px}
+ .nav button{padding:7px 11px;font-size:11px;min-height:33px}
+ #counter{font-size:10px}
+ .foot{display:none!important}
+ .king-panel{right:7px;top:45px;max-width:calc(100% - 14px);max-height:65%;overflow:auto}
+ .place-tooltip{left:7px;bottom:46px;right:7px;max-width:none;width:auto;font-size:12px}
+}
+@media(max-width:390px){.territory-badge{font-size:9px;max-width:58%}.mobile-views button{font-size:10px}.map-controls button{width:27px}.map-header{min-height:39px}.chapter-btn{padding:5px 7px!important}}
+@media(min-width:781px) and (max-width:1120px){.app{grid-template-columns:minmax(0,1fr) 260px}.map-header .sub{display:none}}
+@media(prefers-reduced-motion:reduce){.zone,.late-region,#mapFog{transition:none!important}}
+
+
+/* V4 — Cartografia bíblica 2D + UI mobile de exploração */
+.legacy-chapters{display:none!important}
+.memory-inline,.meaning-inline{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:11px;line-height:1.5;color:#435e4c;margin-top:7px}
+.memory-inline strong,.meaning-inline strong{font-size:11px;color:#254537}
+
+.map-card{position:relative}
+.map{flex:1;min-height:0}
+#frontierOverlay{pointer-events:none}
+#frontierOverlay path{vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill-opacity .22s ease,stroke-width .22s ease,stroke-opacity .22s ease}
+#frontierOverlay .frontier{stroke:#fff7d9;stroke-width:1.8;stroke-dasharray:5 3;stroke-opacity:.88;fill-opacity:.055;paint-order:stroke fill;filter:drop-shadow(0 1px 1.6px #223b3975)}
+#frontierOverlay .frontier.active{stroke:#fff5a7;stroke-width:3;stroke-opacity:1;fill-opacity:.22;filter:drop-shadow(0 0 3px #f1e5a3aa)}
+#frontierOverlay .frontier.notheld{stroke:#c7a1d5;stroke-dasharray:7 4;fill-opacity:.04}
+#frontierOverlay .frontier.notheld.active{fill-opacity:.23}
+#frontierOverlay .frontier.tribal{stroke-width:1.9;stroke-opacity:.9;fill-opacity:.055}
+#frontierOverlay .frontier.tribal.active{stroke-width:2.8;fill-opacity:.20}
+#frontierOverlay .frontier.broad:not(.active){stroke-opacity:.58}
+#frontierOverlay .frontier.tribal:not(.active){stroke-opacity:.73}
+#frontierOverlay .frontier.hidden{display:none}
+#atlas-map .zone:not(.active),#atlas-map .late-region:not(.selected-territory){opacity:0!important}
+#atlas-map .zone.active,#atlas-map .late-region.selected-territory{opacity:.18!important;stroke:none!important;filter:none!important}
+#mapFog{opacity:.09!important}
+#mapFog[style*="opacity: 0"]{opacity:0!important}
+.map-controls{background:linear-gradient(160deg,#fffdf0,#e8eacb)!important;border:2px solid #526b4b!important;box-shadow:0 3px 0 #7d956d,0 8px 18px #20372630!important}
+.map-controls button{background:linear-gradient(180deg,#fcf5d9,#e3e6c5)!important;border:1px solid #9ca783!important;border-radius:8px!important;color:#284337!important;box-shadow:inset 0 1px 0 #fff9ee!important}
+.map-controls button:active{transform:translateY(1px)}
+.map-controls #toggleGameMap{background:linear-gradient(180deg,#335d4f,#224537)!important;color:#fff6d6!important;border-color:#17382d!important}
+.map-controls .frontier-toggle{font-size:11px!important;font-weight:800!important;width:auto!important;padding:0 9px!important;min-width:78px!important}
+.map-controls .frontier-toggle[aria-pressed="false"]{opacity:.65}
+.territory-badge{background:linear-gradient(160deg,#314f42,#1d3d31)!important;border:2px solid #e3c77e!important;box-shadow:0 3px 0 #183026,0 7px 15px #172a2535!important;border-radius:12px!important}
+.mobile-map-navigation{border:2px solid #a9945a!important;background:#f7f0d9!important;box-shadow:0 3px 0 #756b45,0 6px 16px #1c312b30!important}
+.mobile-map-navigation button{background:linear-gradient(180deg,#457361,#244c3c)!important;border:1px solid #183d32!important;box-shadow:inset 0 1px 0 #ffffff44}
+.mobile-views{background:linear-gradient(180deg,#e5e8d2,#cdd4bc);border:1px solid #82917a;border-radius:13px;padding:4px!important;gap:4px!important;box-shadow:0 2px 0 #a4af96}
+.mobile-views button{background:linear-gradient(180deg,#fffbee,#e9ead0)!important;border:1px solid #a9b295!important;color:#344f3e!important;border-radius:9px!important;box-shadow:inset 0 1px 0 #ffffff!important;font-weight:850!important}
+.mobile-views button.on{background:linear-gradient(180deg,#396b59,#234b3b)!important;border:1px solid #163e32!important;color:#fff4ce!important;box-shadow:inset 0 1px 0 #ffffff40!important}
+.step{background:linear-gradient(180deg,#fefdf6,#f5f3e5)!important;border-color:#c8cfb9!important;border-radius:10px!important}
+.step.on{background:linear-gradient(180deg,#386859,#234b3f)!important;border-color:#2a4c40!important;color:#fff!important}
+.step.on small{color:#ebd9ad!important}
+.card.verses,.card.info,.card.mobile-kings{background:#f7f7ed;border:1px solid #bbc8ae}
+.mobile-kings{display:none;flex-direction:column;min-height:0;overflow:hidden}
+.kings-intro{padding:12px 13px 7px;border-bottom:1px solid #d1d8bd;color:#314936}
+.kings-intro strong{font-size:14px}
+.kings-intro p{font-size:11px;line-height:1.4;margin:5px 0;color:#536251}
+.king-mobile-list{overflow-y:auto;flex:1;padding:6px 8px 16px;min-height:0;overscroll-behavior:contain}
+.king-mobile-list .king-group{padding:10px 5px 5px;color:#3e5444;font-size:12px;font-weight:850}
+.king-mobile-list .king-row{width:100%;padding:9px 11px;margin:4px 0;border:1px solid #ccd5b9;background:#fffdf3;border-radius:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#253d33;text-align:left;font-size:12px;cursor:pointer}
+.king-mobile-list .king-row.selected{background:#315e4e;color:#fff5d1;border-color:#315e4e}
+.king-mobile-list .king-row small{opacity:.72}
+@media(max-width:780px){
+ .app{grid-template-rows:minmax(0,56fr) 53px minmax(0,44fr)!important}
+ .map-card{min-height:0}
+ .territory-badge{top:51px!important;left:6px!important;max-width:68%!important}
+ .map-controls{right:5px!important;top:6px!important}
+ .map-controls .frontier-toggle{font-size:10px!important;padding:0 6px!important;min-width:60px!important}
+ .mobile-views{grid-row:2!important;min-height:0;align-items:stretch}
+ .mobile-views button{font-size:10px!important;padding:4px 2px!important;min-width:0}
+ .mobile-kings{grid-column:1;grid-row:3}
+ .app[data-mobile-view="reis"] .mobile-kings{display:flex!important}
+ .app[data-mobile-view="reis"] .verses,.app[data-mobile-view="reis"] .info{display:none!important}
+}
+@media(max-width:380px){
+ .territory-badge{max-width:70%!important;font-size:9px!important}
+ #zoomValue{display:none!important}
+ .map-controls .frontier-toggle{min-width:52px!important;padding:0 3px!important;font-size:9px!important}
+ .mobile-views button{font-size:9px!important}
+}
+@media(min-width:781px){
+ .map-controls .frontier-toggle{min-width:85px}
+ .mobile-kings{display:none!important}
+}
+
+
+/* Estudo bíblico por passagem — versão de investigação com fontes abertas */
+.study-panel{display:block;margin-top:12px;padding:12px 13px;border:1px solid #d5dfd3;border-radius:13px;background:linear-gradient(160deg,#fbfcf6,#f0f5ed);color:#304a3d}
+.study-panel-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.study-eyebrow{font-size:9px;letter-spacing:.12em;font-weight:850;color:#66816c}
+.study-panel-head strong{font-size:14px;color:#234536}
+.study-section{padding:8px 0;border-top:1px solid #dce5d9}
+.study-section>strong{display:block;font-size:11px;color:#315541;margin-bottom:3px}
+.study-section p{margin:0;font-size:12px;line-height:1.55;color:#3d5146}
+.study-section small{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:#6b7e70}
+.study-application{background:#e8f0e5;border:1px solid #d3e0d0;border-radius:9px;padding:9px 10px;margin-top:6px}
+.study-application[hidden]{display:none!important}
+.study-disclaimer{margin:7px 0 0;font-size:9px;line-height:1.4;color:#718073}
+.commentary-method{display:block;margin-top:8px;color:#78877a;font-size:10px;line-height:1.45}
+.com-body p{white-space:normal;min-height:46px}
+.com-body a{display:inline-block;margin-top:6px;color:#23614b;font-weight:750;font-size:11px}
+.mobile-views button[data-view="contexto"]{border-color:#8ca88e;background:linear-gradient(180deg,#f7f4d8,#e4e8c7);color:#2d503e}
+.app[data-mobile-view="contexto"] .info-primary{display:block!important}
+.app[data-mobile-view="contexto"] .info-primary>:not(.study-panel){display:none!important}
+.app[data-mobile-view="contexto"] .study-panel{display:block!important;margin:0;overflow-y:auto;max-height:100%;}
+@media(max-width:780px){
+ .study-panel{margin:0;padding:11px 12px;border-radius:10px;overflow-y:auto}
+ .study-panel-head strong{font-size:15px}
+ .study-section p{font-size:12px;line-height:1.55}
+ .study-section{padding:8px 0}
+ .app[data-mobile-view="comentarios"] .info-notes{display:flex!important;flex-direction:column!important;overflow-y:auto!important;min-height:0!important}
+ .app[data-mobile-view="comentarios"] .com-body{display:block!important;overflow-y:auto!important;min-height:0!important}
+ .app[data-mobile-view="comentarios"] #comText{display:block!important;visibility:visible!important;opacity:1!important}
+ .app[data-mobile-view="contexto"] .info{display:flex!important}
+ .app[data-mobile-view="contexto"] .info-primary{overflow:hidden!important}
+}
+
+.commentary-more{margin-top:6px;font-size:10px;line-height:1.4;color:#738277}
+.commentary-more a{color:#3b6c52;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:780px){.mobile-views{overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:none}.mobile-views::-webkit-scrollbar{display:none}.mobile-views button{flex:0 0 auto!important;min-width:62px!important;padding:5px 7px!important}.mobile-views button[data-view="comentarios"]{min-width:78px!important}.mobile-views button[data-view="explicacao"]{min-width:74px!important}}

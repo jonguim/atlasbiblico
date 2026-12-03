@@ -1,0 +1,14 @@
+interface:
+  display_name: Estúdio de Design
+  short_description: Direção de arte, marca e interfaces acessíveis
+  default_prompt: Usa $estudio-de-design para me guiar na criação de um ecrã ou de
+    uma identidade visual.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

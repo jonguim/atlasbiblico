@@ -1,0 +1,25 @@
+# STATUS.md — Atlas Bíblico: Josué
+
+- Site publicado no Sites em https://atlas-biblico-josue.joelguim.chatgpt.site.
+- Aplicação estática em `dist/`, com HTML, CSS e módulos JavaScript.
+- Mapa SVG com seleção de lugares e territórios, relevo, limites e zoom.
+- 43 passagens de Josué 13–24 e lista de reis de Josué 12.
+- 16/11: Chrome com frames 390/1440 px validou largura, cidades, seleção, zoom, modos, painéis, limites e mudança para Juízes. Smoke automatizado bloqueado por socket Chromium; sintaxe JS passou.
+- Pendente: corrigir pintura das planícies/escarpas (Jericó), resolução do fundo no zoom e auditoria global. A pintura não é cartografia rigorosa. Expandir Josué 1–12 e comentários.
+- Gaveta de detalhes sobrepõe o mapa com enquadramento estável, verificado no Chrome a 390 px e 1440 px.
+- 03/12: exportação para Git preparada a partir da versão publicada 14. Consulta o README para abrir a aplicação, localizar as skills e executar o teste de browser.
+- Nota sobre Siquém clarificada (Js 24:32 e At 7:15–16). Revisão cartográfica por amostragem concluída.
+- Juízes 1–21 tem os 618 versículos da Bíblia Portuguesa Mundial, visão geral e comentários/contexto por capítulo. Sequência de lugares em Juízes 1 e 4.
+- Josué e Juízes partilham o seletor flutuante. O fluxo foi validado no Chrome a 390 px e 1440 px.
+- Modos Mapa ilustrado / Mapa 2D. O 2D usa a base cartográfica existente com relevo ligeiro. A ilustração permanece nos assets.
+- Limites territoriais recortados à terra, incluindo a camada de Josué 13 junto a Sidom.
+- Comentários em português: 33 sínteses de capítulo de Matthew Henry, notas específicas preservadas e Keil & Delitzsch em Juízes 4.
+- Relevo inicial, controlo de relevo, zoom, gaveta e recorte costeiro validados no Chrome a 390 px e 1440 px, sem deslocamento horizontal.
+- Gestão de contexto em `AGENTS.md`: verificação antes de cada tarefa, aviso aos 45 000 tokens medidos ou por sinais observáveis, retoma curta e métricas de subagentes quando expostas.
+- Mapa ocupa o ecrã todo e ajusta o enquadramento à proporção do ecrã. A área restante percorre-se por arrasto, mesmo a 1×.
+- Novo mapa ilustrado redesenhado a partir de três referências, com escarpas douradas, vegetação e água turquesa. Asset map-illustrated.png, resolução nativa 1281 × 1228.
+- 54 povoações SVG sem plataforma comum. Piloto Jericó: casas, caminhos e sombras editáveis pelo ID em `map-details-data.js`. Teste de renderização confirmou âncora e as outras 53 povoações a 1×, 2,2× e 4×.
+- 16/11: conferidas coordenadas de Jericó, Gezer, Ecrom, Laquis, Gate, Ascalom, Asdode e Debir; mantidas. Dados/fontes em map-details-data.js e fontes-mapa.html. Eglom/Ziclague discutidas.
+- 17/11: modo MICRO integrado a partir da base `1add681`; contexto, inventário cartográfico e auditoria em `docs/`.
+- A leitura guarda livro, capítulo e passagem em `localStorage`. Retoma confirmada em Chrome para Josué 13:9–10 e Juízes 4:4–16, com mapa sincronizado. Smoke atualizado; execução local bloqueada pelo socket do Chromium.
+- 17/11: validados no Chrome o mapa 2D, os versículos sem localização, a retoma de Juízes 1:1, a sequência de Juízes 1 e 4 e a largura a 390/1440 px.
